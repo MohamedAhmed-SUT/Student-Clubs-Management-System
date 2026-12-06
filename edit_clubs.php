@@ -1,5 +1,10 @@
 <?php
 include "connect.php";
+session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] === 'user') {
+    header("Location: Login.php");
+    exit();
+}
 
 $id = isset($_GET["id"]) ? intval($_GET["id"]) : 0;
 
